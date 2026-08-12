@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zarephath Mission High School | Abhanpur</title>
+
+    <meta name="description"
+          content="Zarephath Mission High School, Abhanpur - Truth, Service, Humility. Quality English-medium education with academic excellence and holistic development.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #123c73;
+            --primary-dark: #082b55;
+            --secondary: #f2b233;
+            --accent: #e85d04;
+            --light: #f5f8fc;
+            --white: #ffffff;
+            --dark: #152238;
+            --gray: #667085;
+            --border: #e5e7eb;
+            --success: #198754;
+            --shadow: 0 15px 40px rgba(18, 60, 115, .12);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 13px;
+        }
+
+        .topbar-inner {
+            min-height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-info {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .top-info span {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: white;
+            display: grid;
+            place-items: center;
+            border: 3px solid var(--secondary);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(18, 60, 115, .15);
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+            display: block;
+        }
+
+        .brand-text strong {
+            display: block;
+            font-size: 15px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .brand-text small {
+            color: var(--gray);
+            font-size: 11px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--secondary);
+            padding: 11px 18px;
+            border-radius: 10px;
+            color: #161616 !important;
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 680px;
+            display: grid;
+            place-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(4,27,55,.92), rgba(4,27,55,.63)),
+                url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 130px;
+            background: linear-gradient(transparent, rgba(255,255,255,.08));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            background: rgba(242,178,51,.18);
+            border: 1px solid rgba(242,178,51,.55);
+            color: #ffd878;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #e8edf5;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            cursor: pointer;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: #161616;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(242,178,51,.3);
+        }
+
+        .btn-outline {
+            color: white;
+            border: 1px solid rgba(255,255,255,.5);
+            background: rgba(255,255,255,.08);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* =========================
+           QUICK STATS
+        ========================= */
+
+        .stats {
+            margin-top: -55px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stats-grid {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            overflow: hidden;
+        }
+
+        .stat {
+            padding: 28px 20px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat:last-child {
+            border-right: 0;
+        }
+
+        .stat h3 {
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .stat p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--primary);
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            height: 500px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .experience-card {
+            position: absolute;
+            bottom: 25px;
+            right: -25px;
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            max-width: 220px;
+        }
+
+        .experience-card strong {
+            display: block;
+            color: var(--primary);
+            font-size: 30px;
+        }
+
+        .experience-card span {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        .about-content h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .check-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .check-list div {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            background: #eaf6ee;
+            color: var(--success);
+            border-radius: 50%;
+            font-size: 13px;
+        }
+
+        /* =========================
+           VALUES
+        ========================= */
+
+        .values {
+            background: var(--light);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,.04);
+            transition: .3s;
+            border: 1px solid transparent;
+        }
+
+        .value-card:hover {
+            transform: translateY(-7px);
+            border-color: #d9e6f7;
+            box-shadow: var(--shadow);
+        }
+
+        .value-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: #edf4fc;
+            color: var(--primary);
+            border-radius: 15px;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================
+           ACADEMICS
+        ========================= */
+
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .academic-card {
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            transition: .3s;
+        }
+
+        .academic-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+        }
+
+        .academic-card .number {
+            color: var(--secondary);
+            font-weight: 900;
+            font-size: 35px;
+        }
+
+        .academic-card h3 {
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .academic-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================
+           STUDENT DATA
+        ========================= */
+
+        .students {
+            background: var(--light);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 17px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+        }
+
+        tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .total-row {
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* =========================
+           ACTIVITIES
+        ========================= */
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .activity {
+            min-height: 220px;
+            border-radius: 17px;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            display: flex;
+            align-items: end;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .activity::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 25%, rgba(0,0,0,.85));
+        }
+
+        .activity-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .activity-content h3 {
+            margin-bottom: 4px;
+        }
+
+        .activity-content p {
+            font-size: 12px;
+            color: #e6e6e6;
+        }
+
+        /* =========================
+           EVENTS
+        ========================= */
+
+        .events {
+            background: var(--light);
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .event-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-body {
+            padding: 24px;
+        }
+
+        .event-date {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .event-body h3 {
+            color: var(--primary);
+            margin: 8px 0;
+        }
+
+        .event-body p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* =========================
+           SCHOLARSHIP
+        ========================= */
+
+        .scholarship {
+            background:
+                linear-gradient(100deg, rgba(8,43,85,.96), rgba(18,60,115,.90)),
+                url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80")
+                center/cover;
+            color: white;
+        }
+
+        .scholarship-box {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .scholarship h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(34px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .scholarship p {
+            color: #d9e6f7;
+            margin-bottom: 22px;
+        }
+
+        .scholarship-card {
+            background: white;
+            color: var(--dark);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+
+        .scholarship-card strong {
+            display: block;
+            font-size: 42px;
+            color: var(--primary);
+        }
+
+        .scholarship-card span {
+            color: var(--gray);
+        }
+
+        /* =========================
+           FACILITIES
+        ========================= */
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .facility {
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .facility-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .facility h3 {
+            color: var(--primary);
+            font-size: 17px;
+        }
+
+        .facility p {
+            color: var(--gray);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* =========================
+           ADMISSION
+        ========================= */
+
+        .admission {
+            background: var(--light);
+        }
+
+        .admission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .admission-content h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 44px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .admission-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .classes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 22px 0;
+        }
+
+        .class-pill {
+            padding: 9px 14px;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #dbe4ef;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .admission-card {
+            background: white;
+            padding: 35px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .admission-card h3 {
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            outline: none;
+            font: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-card {
+            background: var(--light);
+            padding: 32px;
+            border-radius: var(--radius);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: white;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+        }
+
+        .contact-item p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .contact-item p a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            padding: 8px 16px;
+            background: #25D366;
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebe57;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, .3);
+        }
+
+        .map {
+            min-height: 420px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: #dbe8f5;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            border: 0;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #071d38;
+            color: white;
+            padding-top: 65px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand p {
+            color: #aebed2;
+            font-size: 14px;
+            margin-top: 15px;
+            max-width: 350px;
+        }
+
+        footer h4 {
+            margin-bottom: 15px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 9px;
+        }
+
+        footer li a {
+            color: #aebed2;
+            font-size: 13px;
+        }
+
+        footer li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding: 20px 0;
+            color: #91a4ba;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            max-width: 550px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 35px;
+            position: relative;
+            animation: modalIn .25s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 18px;
+            top: 15px;
+            border: 0;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           SCROLL TOP
+        ========================= */
+
+        .scroll-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            display: none;
+            z-index: 900;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top.show {
+            display: block;
+        }
+
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            z-index: 900;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, .4);
+            transition: .25s;
+            animation: waPulse 2s infinite;
+        }
+
+        .whatsapp-fab.show {
+            display: flex;
+        }
+
+        .whatsapp-fab:hover {
+            transform: scale(1.08);
+            background: #1ebe57;
+        }
+
+        @keyframes waPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .45); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                position: absolute;
+                top: 96px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+                box-shadow: 0 15px 30px rgba(0,0,0,.1);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat:nth-child(2) {
+                border-right: 0;
+            }
+
+            .about-grid,
+            .admission-grid,
+            .contact-grid,
+            .scholarship-box {
+                grid-template-columns: 1fr;
+            }
+
+            .value-grid,
+            .academic-grid,
+            .event-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .activities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .facility-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-card {
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                font-size: 11px;
+            }
+
+            .topbar-inner {
+                min-height: auto;
+                padding: 8px 0;
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+
+            .top-info {
+                gap: 10px;
+                justify-content: center;
+            }
+
+            .top-info span {
+                gap: 4px;
+            }
+
+            .navbar {
+                min-height: 76px;
+                gap: 12px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .logo {
+                width: 56px;
+                height: 56px;
+            }
+
+            .brand-text strong {
+                font-size: 13px;
+            }
+
+            .brand-text small {
+                font-size: 9.5px;
+            }
+
+            .nav-links {
+                top: 76px;
+            }
+
+            .hero {
+                min-height: 560px;
+            }
+
+            .hero-content {
+                padding: 60px 0;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                padding: 20px 10px;
+            }
+
+            .stat h3 {
+                font-size: 24px;
+            }
+
+            .stat p {
+                font-size: 11px;
+            }
+
+            .value-grid,
+            .academic-grid,
+            .event-grid,
+            .activities-grid,
+            .facility-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .value-card,
+            .academic-card,
+            .event-body,
+            .contact-card,
+            .admission-card,
+            .scholarship-card {
+                padding: 24px 20px;
+            }
+
+            .about-image img {
+                height: 320px;
+            }
+
+            .experience-card {
+                right: 10px;
+                bottom: 15px;
+                padding: 16px;
+                max-width: 180px;
+            }
+
+            .experience-card strong {
+                font-size: 22px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .about-content h3,
+            .admission-content h2 {
+                font-size: 26px;
+            }
+
+            .scholarship h2 {
+                font-size: 30px;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                font-size: 18px;
+            }
+
+            .map {
+                min-height: 300px;
+            }
+
+            .map iframe {
+                min-height: 300px;
+            }
+
+            .footer-grid {
+                gap: 30px;
+                padding-bottom: 30px;
+            }
+
+            .classes .class-pill {
+                font-size: 12px;
+                padding: 7px 12px;
+            }
+
+            .activity {
+                min-height: 180px;
+            }
+
+            .event-card img {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .brand-text strong {
+                font-size: 12px;
+            }
+
+            .brand-text small {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-badge {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+
+            .stat h3 {
+                font-size: 20px;
+            }
+
+            .btn {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     TOP BAR
+========================= -->
+
+<div class="topbar">
+    <div class="container topbar-inner">
+        <div class="top-info">
+            <span>📍 Abhanpur, Chhattisgarh</span>
+            <span>🎓 English Medium School</span>
+            <span>📚 Nursery to Class VIII</span>
+        </div>
+
+        <span>Academic Session 2026–27</span>
+    </div>
+</div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="#home" class="brand">
+
+            <div class="logo">
+                <img src="images/logo.png" alt="Zarephath Mission High School Logo">
+            </div>
+
+            <div class="brand-text">
+                <strong>Zarephath Mission</strong>
+                <small>HIGH SCHOOL • ABHANPUR</small>
+            </div>
+
+        </a>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#academics">Academics</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#admission">Admissions</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+            <li>
+                <a href="#admission" class="nav-cta">Apply Now</a>
+            </li>
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div class="hero-badge">
+            ✨ WELCOME TO ZAREPHATH MISSION HIGH SCHOOL
+        </div>
+
+        <h1>
+            Building Knowledge.<br>
+            <span>Developing Character.</span>
+        </h1>
+
+        <p>
+            An English-medium school in Abhanpur committed to academic
+            excellence, character development, creativity, discipline,
+            and service.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#about" class="btn btn-primary">
+                Discover Our School →
+            </a>
+
+            <a href="#admission" class="btn btn-outline">
+                Admission Enquiry
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<div class="stats">
+
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <div class="stat">
+                <h3 data-count="123">0</h3>
+                <p>Recorded Students</p>
+            </div>
+
+            <div class="stat">
+                <h3 data-count="8">0</h3>
+                <p>School Classes</p>
+            </div>
+
+            <div class="stat">
+                <h3 data-count="20">0</h3>
+                <p>Annual Functions</p>
+            </div>
+
+            <div class="stat">
+                <h3 data-count="50">0</h3>
+                <p>Scholarship Seats</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="about-grid reveal">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1000&q=85"
+                    alt="School campus">
+
+                <div class="experience-card">
+                    <strong>ZMHS</strong>
+                    <span>
+                        Growing together through truth,
+                        service and humility.
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="about-content">
+
+                <div class="eyebrow">About Our School</div>
+
+                <h3>Education with Purpose and Values</h3>
+
+                <p>
+                    Zarephath Mission High School is an English-medium
+                    school in Abhanpur, Chhattisgarh, committed to providing
+                    quality education in a safe, disciplined and caring
+                    environment.
+                </p>
+
+                <p>
+                    We believe education should develop the whole child —
+                    academically, physically, socially, emotionally and
+                    morally.
+                </p>
+
+                <div class="check-list">
+
+                    <div>
+                        <span class="check">✓</span>
+                        Quality English-Medium Education
+                    </div>
+
+                    <div>
+                        <span class="check">✓</span>
+                        Value-Based Learning
+                    </div>
+
+                    <div>
+                        <span class="check">✓</span>
+                        Holistic Student Development
+                    </div>
+
+                    <div>
+                        <span class="check">✓</span>
+                        Safe & Supportive Environment
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     VALUES
+========================= -->
+
+<section class="values">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Our Foundation</div>
+
+            <h2>Our Core Values</h2>
+
+            <p>
+                The foundation of our school is built on strong character,
+                responsible citizenship and meaningful education.
+            </p>
+
+        </div>
+
+        <div class="value-grid">
+
+            <div class="value-card reveal">
+                <div class="value-icon">🤝</div>
+                <h3>Truth</h3>
+                <p>
+                    Encouraging honesty, integrity and responsibility
+                    in every aspect of student life.
+                </p>
+            </div>
+
+            <div class="value-card reveal">
+                <div class="value-icon">❤️</div>
+                <h3>Service</h3>
+                <p>
+                    Teaching students to care for others and contribute
+                    positively to their community.
+                </p>
+            </div>
+
+            <div class="value-card reveal">
+                <div class="value-icon">🌱</div>
+                <h3>Humility</h3>
+                <p>
+                    Developing respect, kindness, gratitude and a
+                    willingness to learn.
+                </p>
+            </div>
+
+            <div class="value-card reveal">
+                <div class="value-icon">🎯</div>
+                <h3>Discipline</h3>
+                <p>
+                    Building punctuality, responsibility and positive
+                    habits for lifelong success.
+                </p>
+            </div>
+
+            <div class="value-card reveal">
+                <div class="value-icon">🌍</div>
+                <h3>Respect</h3>
+                <p>
+                    Creating a school community where everyone is treated
+                    with dignity and respect.
+                </p>
+            </div>
+
+            <div class="value-card reveal">
+                <div class="value-icon">💙</div>
+                <h3>Compassion</h3>
+                <p>
+                    Encouraging students to understand others and respond
+                    with kindness.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ACADEMICS
+========================= -->
+
+<section id="academics">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Learning</div>
+
+            <h2>Academic Excellence</h2>
+
+            <p>
+                We focus on strong academic foundations while helping
+                students become confident and independent learners.
+            </p>
+
+        </div>
+
+        <div class="academic-grid">
+
+            <div class="academic-card reveal">
+                <div class="number">01</div>
+                <h3>Early Learning</h3>
+                <p>
+                    Nursery, LKG and UKG programmes designed to build
+                    foundational learning and confidence.
+                </p>
+            </div>
+
+            <div class="academic-card reveal">
+                <div class="number">02</div>
+                <h3>Primary Education</h3>
+                <p>
+                    Classes I–V focus on strong fundamentals, language,
+                    mathematics, science and social development.
+                </p>
+            </div>
+
+            <div class="academic-card reveal">
+                <div class="number">03</div>
+                <h3>Middle School</h3>
+                <p>
+                    Classes VI–VIII encourage deeper understanding,
+                    critical thinking and independent learning.
+                </p>
+            </div>
+
+            <div class="academic-card reveal">
+                <div class="number">04</div>
+                <h3>Assessments</h3>
+                <p>
+                    Unit tests, formative assessments, half-yearly and
+                    annual examinations support continuous progress.
+                </p>
+            </div>
+
+            <div class="academic-card reveal">
+                <div class="number">05</div>
+                <h3>Activity-Based Learning</h3>
+                <p>
+                    Classroom activities and practical learning make
+                    education engaging and meaningful.
+                </p>
+            </div>
+
+            <div class="academic-card reveal">
+                <div class="number">06</div>
+                <h3>Student Support</h3>
+                <p>
+                    Teachers work closely with students and parents to
+                    identify learning needs and provide support.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ACTIVITIES
+========================= -->
+
+<section id="activities">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Beyond Classroom</div>
+
+            <h2>Activities & Experiences</h2>
+
+            <p>
+                Students learn, explore, compete and create through
+                meaningful activities throughout the year.
+            </p>
+
+        </div>
+
+        <div class="activities-grid">
+
+            <div class="activity reveal"
+                 style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80')">
+
+                <div class="activity-content">
+                    <h3>Sports</h3>
+                    <p>Fitness • Teamwork • Sportsmanship</p>
+                </div>
+
+            </div>
+
+            <div class="activity reveal"
+                 style="background-image:url('https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80')">
+
+                <div class="activity-content">
+                    <h3>Creative Learning</h3>
+                    <p>Art • Creativity • Expression</p>
+                </div>
+
+            </div>
+
+            <div class="activity reveal"
+                 style="background-image:url('https://images.unsplash.com/photo-1509099836639-18ba02c6c56d?auto=format&fit=crop&w=700&q=80')">
+
+                <div class="activity-content">
+                    <h3>Community</h3>
+                    <p>Service • Responsibility • Care</p>
+                </div>
+
+            </div>
+
+            <div class="activity reveal"
+                 style="background-image:url('https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=700&q=80')">
+
+                <div class="activity-content">
+                    <h3>Fun & Learning</h3>
+                    <p>Activities • Friendship • Confidence</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EVENTS
+========================= -->
+
+<section class="events" id="events">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">School Life</div>
+
+            <h2>Events & Programmes</h2>
+
+            <p>
+                Learning becomes memorable through celebrations,
+                competitions and community programmes.
+            </p>
+
+        </div>
+
+        <div class="event-grid">
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80"
+                    alt="Annual Function">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Annual Event
+                    </span>
+
+                    <h3>20th Annual Function</h3>
+
+                    <p>
+                        A special celebration providing students with
+                        opportunities to showcase talent and creativity.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80"
+                    alt="Sports Day">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Sports
+                    </span>
+
+                    <h3>Sports Day</h3>
+
+                    <p>
+                        Physical activities that promote fitness,
+                        teamwork, discipline and sportsmanship.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80"
+                    alt="Plantation Drive">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Environment
+                    </span>
+
+                    <h3>Plantation Drive</h3>
+
+                    <p>
+                        Students learn about environmental responsibility
+                        through plantation and awareness activities.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80"
+                    alt="Fun Day">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Student Life
+                    </span>
+
+                    <h3>Fun-Day Market</h3>
+
+                    <p>
+                        Interactive activities designed to develop
+                        teamwork, responsibility and creativity.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=900&q=80"
+                    alt="Farmers Day">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Awareness
+                    </span>
+
+                    <h3>Farmers' Day</h3>
+
+                    <p>
+                        Students learn about agriculture and the
+                        important role of farmers in society.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="event-card reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=80"
+                    alt="Parent Teacher Meeting">
+
+                <div class="event-body">
+
+                    <span class="event-date">
+                        Partnership
+                    </span>
+
+                    <h3>Parent-Teacher Meetings</h3>
+
+                    <p>
+                        Regular communication helps parents and teachers
+                        support each child's development.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SCHOLARSHIP
+========================= -->
+
+<section class="scholarship">
+
+    <div class="container">
+
+        <div class="scholarship-box">
+
+            <div class="reveal">
+
+                <div class="eyebrow" style="color:#ffd878;">
+                    Educational Support
+                </div>
+
+                <h2>Bright Futures Begin Here.</h2>
+
+                <p>
+                    For the 2026–27 academic session, the school promoted
+                    scholarship opportunities providing educational support
+                    for eligible students.
+                </p>
+
+                <a href="#admission" class="btn btn-primary">
+                    Enquire About Admissions
+                </a>
+
+            </div>
+
+            <div class="scholarship-card reveal">
+
+                <strong>50</strong>
+
+                <span>
+                    Scholarship Seats promoted for
+                    Nursery to Class 4
+                </span>
+
+                <hr style="margin:20px 0;border:0;border-top:1px solid #eee;">
+
+                <b>2026–27 Academic Session</b>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FACILITIES
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">School Experience</div>
+
+            <h2>Our Learning Environment</h2>
+
+            <p>
+                We aim to create an environment where students feel safe,
+                supported, respected and encouraged.
+            </p>
+
+        </div>
+
+        <div class="facility-grid">
+
+            <div class="facility reveal">
+                <div class="facility-icon">📚</div>
+                <h3>Academic Learning</h3>
+                <p>Strong foundations and structured learning.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">💻</div>
+                <h3>Digital Growth</h3>
+                <p>Technology-enabled school communication.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Physical development and teamwork.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">🎨</div>
+                <h3>Creative Activities</h3>
+                <p>Opportunities for creativity and expression.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">🌱</div>
+                <h3>Environment</h3>
+                <p>Awareness of nature and sustainability.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">🚌</div>
+                <h3>School Transport</h3>
+                <p>Transport communication and arrangements.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">👨‍👩‍👧</div>
+                <h3>Parent Partnership</h3>
+                <p>Regular communication with families.</p>
+            </div>
+
+            <div class="facility reveal">
+                <div class="facility-icon">❤️</div>
+                <h3>Student Welfare</h3>
+                <p>Focus on safety, care and well-being.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ADMISSION
+========================= -->
+
+<section class="admission" id="admission">
+
+    <div class="container">
+
+        <div class="admission-grid">
+
+            <div class="admission-content reveal">
+
+                <div class="eyebrow">Admissions 2026–27</div>
+
+                <h2>Give Your Child a Strong Beginning.</h2>
+
+                <p>
+                    Admissions are available from Nursery onwards.
+                    Connect with our school team to learn more about
+                    admission procedures, classes and availability.
+                </p>
+
+                <h3 style="color:var(--primary);">
+                    Classes
+                </h3>
+
+                <div class="classes">
+
+                    <span class="class-pill">Nursery</span>
+                    <span class="class-pill">LKG</span>
+                    <span class="class-pill">UKG</span>
+                    <span class="class-pill">Class I</span>
+                    <span class="class-pill">Class II</span>
+                    <span class="class-pill">Class III</span>
+                    <span class="class-pill">Class IV</span>
+                    <span class="class-pill">Class V</span>
+                    <span class="class-pill">Class VI</span>
+                    <span class="class-pill">Class VII</span>
+                    <span class="class-pill">Class VIII</span>
+
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="openModal()">
+
+                    Request Admission Information
+
+                </button>
+
+            </div>
+
+
+            <div class="admission-card reveal">
+
+                <h3>Admission Enquiry</h3>
+
+                <form id="admissionForm">
+
+                    <div class="form-group">
+
+                        <label>Parent / Guardian Name</label>
+
+                        <input
+                            type="text"
+                            id="parentName"
+                            placeholder="Enter your name"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Student Name</label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter student's name"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Class</label>
+
+                        <select id="className" required>
+
+                            <option value="">Select Class</option>
+                            <option>Nursery</option>
+                            <option>LKG</option>
+                            <option>UKG</option>
+                            <option>Class I</option>
+                            <option>Class II</option>
+                            <option>Class III</option>
+                            <option>Class IV</option>
+                            <option>Class V</option>
+                            <option>Class VI</option>
+                            <option>Class VII</option>
+                            <option>Class VIII</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Message</label>
+
+                        <textarea
+                            id="message"
+                            rows="3"
+                            placeholder="Your enquiry"></textarea>
+
+                    </div>
+
+                    <button class="btn btn-primary" style="width:100%;">
+                        Submit Enquiry
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="eyebrow">Get In Touch</div>
+
+            <h2>Contact Our School</h2>
+
+            <p>
+                We would be happy to hear from parents, students and
+                members of our community.
+            </p>
+
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card reveal">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">📍</div>
+
+                    <div>
+                        <h4>School Location</h4>
+                        <p>
+                            Abhanpur, Chhattisgarh, India
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">🎓</div>
+
+                    <div>
+                        <h4>School Code</h4>
+                        <p>
+                            22110608816
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">📚</div>
+
+                    <div>
+                        <h4>Medium</h4>
+                        <p>
+                            English Medium
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">🏫</div>
+
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>
+                            <a href="tel:9131295422">9131295422</a>,
+                            <a href="tel:7477258422">7477258422</a>
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">💬</div>
+
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>Chat with school administration</p>
+                        <a
+                            href="https://wa.me/919131295422?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Zarephath%20Mission%20High%20School"
+                            target="_blank"
+                            rel="noopener"
+                            class="whatsapp-btn">
+                            💬 Chat on WhatsApp
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="map reveal">
+
+                <iframe
+                    src="https://www.google.com/maps?q=Abhanpur,Chhattisgarh&output=embed"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <div class="brand">
+
+                    <div class="logo">
+                <img src="images/logo.png" alt="Zarephath Mission High School Logo">
+            </div>
+
+                    <div class="brand-text">
+                        <strong style="color:white;">
+                            Zarephath Mission
+                        </strong>
+
+                        <small style="color:#aebed2;">
+                            HIGH SCHOOL • ABHANPUR
+                        </small>
+                    </div>
+
+                </div>
+
+                <p>
+                    Building knowledge, developing character and
+                    inspiring young minds through truth, service
+                    and humility.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>Explore</h4>
+
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#academics">Academics</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#events">Events</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>Admissions</h4>
+
+                <ul>
+                    <li><a href="#admission">Admission 2026–27</a></li>
+                    <li><a href="#admission">Scholarship</a></li>
+                    <li><a href="#contact">Contact School</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>School</h4>
+
+                <ul>
+                    <li><a href="#about">Our Values</a></li>
+                    <li><a href="#events">School Events</a></li>
+                    <li><a href="#contact">Location</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © <span id="year"></span>
+            Zarephath Mission High School, Abhanpur.
+            All Rights Reserved.
+
+            <br>
+
+            <span>
+                Truth • Service • Humility
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div class="modal" id="infoModal">
+
+    <div class="modal-box">
+
+        <button class="close-modal" onclick="closeModal()">
+            ×
+        </button>
+
+        <div class="eyebrow">
+            Admission Enquiry
+        </div>
+
+        <h2 style="color:var(--primary);margin-bottom:10px;">
+            Thank You!
+        </h2>
+
+        <p style="color:var(--gray);margin-bottom:20px;">
+            Your admission enquiry has been received in this demo.
+            Connect this form to your school's email, WhatsApp,
+            Firebase or backend to receive real enquiries.
+        </p>
+
+        <button class="btn btn-primary" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SCROLL TOP
+========================= -->
+
+<button class="scroll-top" id="scrollTop">
+    ↑
+</button>
+
+<a
+    class="whatsapp-fab"
+    id="waFab"
+    href="https://wa.me/919131295422?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Zarephath%20Mission%20High%20School"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp">
+    💬
+</a>
+
+
+<script>
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+        });
+
+    });
+
+
+    /* =========================
+       COUNTER ANIMATION
+    ========================= */
+
+    const counters = document.querySelectorAll("[data-count]");
+
+    const counterObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            const counter = entry.target;
+            const target = Number(counter.dataset.count);
+
+            let current = 0;
+            const increment = Math.max(1, Math.ceil(target / 50));
+
+            const updateCounter = () => {
+
+                current += increment;
+
+                if (current >= target) {
+                    current = target;
+                }
+
+                counter.textContent = current + "+";
+
+                if (current < target) {
+                    requestAnimationFrame(updateCounter);
+                }
+
+            };
+
+            updateCounter();
+
+            counterObserver.unobserve(counter);
+
+        });
+
+    }, {
+        threshold: .6
+    });
+
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: .12
+    });
+
+    reveals.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+
+    /* =========================
+       SCROLL TO TOP
+    ========================= */
+
+    const scrollTop = document.getElementById("scrollTop");
+    const waFab = document.getElementById("waFab");
+
+    function checkMobile() {
+        const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+            waFab.classList.add("show");
+        } else {
+            waFab.classList.remove("show");
+        }
+    }
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 500) {
+            scrollTop.classList.add("show");
+        } else {
+            scrollTop.classList.remove("show");
+        }
+
+    });
+
+    scrollTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* =========================
+       ADMISSION FORM
+    ========================= */
+
+    const admissionForm =
+        document.getElementById("admissionForm");
+
+    admissionForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const parentName =
+            document.getElementById("parentName").value;
+
+        const studentName =
+            document.getElementById("studentName").value;
+
+        const className =
+            document.getElementById("className").value;
+
+        const phone =
+            document.getElementById("phone").value;
+
+        if (!parentName || !studentName || !className || !phone) {
+
+            alert("Please fill all required fields.");
+
+            return;
+
+        }
+
+        alert(
+            "Thank you, " +
+            parentName +
+            "! Your admission enquiry for " +
+            studentName +
+            " (" +
+            className +
+            ") has been submitted."
+        );
+
+        admissionForm.reset();
+
+    });
+
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    const modal =
+        document.getElementById("infoModal");
+
+    function openModal() {
+        modal.classList.add("active");
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+    }
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            closeModal();
+        }
+
+    });
+
+
+    /* =========================
+       CURRENT YEAR
+    ========================= */
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* =========================
+       ESCAPE KEY
+    ========================= */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeModal();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
