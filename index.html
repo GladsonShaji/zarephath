@@ -94,6 +94,36 @@
             align-items: center;
         }
 
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255,255,255,.22);
+            transform: translateY(-1px);
+        }
+
+        .lang-toggle.active {
+            background: var(--secondary);
+            color: #161616;
+            border-color: var(--secondary);
+        }
+
+        .lang-toggle .flag {
+            font-size: 14px;
+        }
+
         /* =========================
            NAVBAR
         ========================= */
@@ -1177,6 +1207,20 @@
                 gap: 4px;
             }
 
+            .topbar-inner > div:last-child {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .lang-toggle {
+                padding: 4px 10px;
+                font-size: 11px;
+            }
+
+            .lang-toggle .flag {
+                font-size: 12px;
+            }
+
             .navbar {
                 min-height: 76px;
                 gap: 12px;
@@ -1378,12 +1422,22 @@
 <div class="topbar">
     <div class="container topbar-inner">
         <div class="top-info">
-            <span>📍 Abhanpur, Chhattisgarh</span>
-            <span>🎓 English Medium School</span>
-            <span>📚 Nursery to Class VIII</span>
+            <span data-i18n="top.location">📍 Abhanpur, Chhattisgarh</span>
+            <span data-i18n="top.medium">🎓 English Medium School</span>
+            <span data-i18n="top.classes">📚 Nursery to Class VIII</span>
         </div>
 
-        <span>Academic Session 2026–27</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:12px;" data-i18n="top.session">Academic Session 2026–27</span>
+            <div style="display:flex;gap:6px;">
+                <button class="lang-toggle active" id="langEN" data-lang="en">
+                    <span class="flag">🇬🇧</span> EN
+                </button>
+                <button class="lang-toggle" id="langHI" data-lang="hi">
+                    <span class="flag">🇮🇳</span> हिं
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1403,8 +1457,8 @@
             </div>
 
             <div class="brand-text">
-                <strong>Zarephath Mission</strong>
-                <small>HIGH SCHOOL • ABHANPUR</small>
+                <strong data-i18n="brand.school">Zarephath Mission</strong>
+                <small data-i18n="brand.place">HIGH SCHOOL • ABHANPUR</small>
             </div>
 
         </a>
@@ -1412,16 +1466,16 @@
         <button class="menu-btn" id="menuBtn">☰</button>
 
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#academics">Academics</a></li>
-            <li><a href="#activities">Activities</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#admission">Admissions</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#home" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#academics" data-i18n="nav.academics">Academics</a></li>
+            <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+            <li><a href="#events" data-i18n="nav.events">Events</a></li>
+            <li><a href="#admission" data-i18n="nav.admission">Admissions</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
 
             <li>
-                <a href="#admission" class="nav-cta">Apply Now</a>
+                <a href="#admission" class="nav-cta" data-i18n="nav.apply">Apply Now</a>
             </li>
         </ul>
 
@@ -1438,16 +1492,16 @@
 
     <div class="container hero-content">
 
-        <div class="hero-badge">
+        <div class="hero-badge" data-i18n="hero.badge">
             ✨ WELCOME TO ZAREPHATH MISSION HIGH SCHOOL
         </div>
 
-        <h1>
-            Building Knowledge.<br>
+        <h1 data-i18n="hero.h1">
+            ZAREPHATH MISSION HIGH SCHOOL<br>
             <span>Developing Character.</span>
         </h1>
 
-        <p>
+        <p data-i18n="hero.p">
             An English-medium school in Abhanpur committed to academic
             excellence, character development, creativity, discipline,
             and service.
@@ -1455,11 +1509,11 @@
 
         <div class="hero-buttons">
 
-            <a href="#about" class="btn btn-primary">
+            <a href="#about" class="btn btn-primary" data-i18n="hero.btn1">
                 Discover Our School →
             </a>
 
-            <a href="#admission" class="btn btn-outline">
+            <a href="#admission" class="btn btn-outline" data-i18n="hero.btn2">
                 Admission Enquiry
             </a>
 
@@ -1481,23 +1535,23 @@
         <div class="stats-grid">
 
             <div class="stat">
-                <h3 data-count="123">0</h3>
-                <p>Recorded Students</p>
+                <h3 data-count="250" data-i18n="stats.s1">0</h3>
+                <p data-i18n="stats.s1t">Recorded Students</p>
             </div>
 
             <div class="stat">
-                <h3 data-count="8">0</h3>
-                <p>School Classes</p>
+                <h3 data-count="10" data-i18n="stats.s2">0</h3>
+                <p data-i18n="stats.s2t">School Classes</p>
             </div>
 
             <div class="stat">
-                <h3 data-count="20">0</h3>
-                <p>Annual Functions</p>
+                <h3 data-count="20" data-i18n="stats.s3">0</h3>
+                <p data-i18n="stats.s3t">Annual Functions</p>
             </div>
 
             <div class="stat">
-                <h3 data-count="50">0</h3>
-                <p>Scholarship Seats</p>
+                <h3 data-count="50" data-i18n="stats.s4">0</h3>
+                <p data-i18n="stats.s4t">Scholarship Seats Every Year</p>
             </div>
 
         </div>
@@ -1524,8 +1578,8 @@
                     alt="School campus">
 
                 <div class="experience-card">
-                    <strong>ZMHS</strong>
-                    <span>
+                    <strong data-i18n="about.card.school">ZMHS</strong>
+                    <span data-i18n="about.card.text">
                         Growing together through truth,
                         service and humility.
                     </span>
@@ -1535,18 +1589,18 @@
 
             <div class="about-content">
 
-                <div class="eyebrow">About Our School</div>
+                <div class="eyebrow" data-i18n="about.eyebrow">About Our School</div>
 
-                <h3>Education with Purpose and Values</h3>
+                <h3 data-i18n="about.h3">Education with Purpose and Values</h3>
 
-                <p>
+                <p data-i18n="about.p1">
                     Zarephath Mission High School is an English-medium
                     school in Abhanpur, Chhattisgarh, committed to providing
                     quality education in a safe, disciplined and caring
                     environment.
                 </p>
 
-                <p>
+                <p data-i18n="about.p2">
                     We believe education should develop the whole child —
                     academically, physically, socially, emotionally and
                     morally.
@@ -1556,22 +1610,22 @@
 
                     <div>
                         <span class="check">✓</span>
-                        Quality English-Medium Education
+                        <span data-i18n="about.c1">Quality English-Medium Education</span>
                     </div>
 
                     <div>
                         <span class="check">✓</span>
-                        Value-Based Learning
+                        <span data-i18n="about.c2">Value-Based Learning</span>
                     </div>
 
                     <div>
                         <span class="check">✓</span>
-                        Holistic Student Development
+                        <span data-i18n="about.c3">Holistic Student Development</span>
                     </div>
 
                     <div>
                         <span class="check">✓</span>
-                        Safe & Supportive Environment
+                        <span data-i18n="about.c4">Safe & Supportive Environment</span>
                     </div>
 
                 </div>
@@ -1595,11 +1649,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">Our Foundation</div>
+            <div class="eyebrow" data-i18n="values.eyebrow">Our Foundation</div>
 
-            <h2>Our Core Values</h2>
+            <h2 data-i18n="values.h2">Our Core Values</h2>
 
-            <p>
+            <p data-i18n="values.p">
                 The foundation of our school is built on strong character,
                 responsible citizenship and meaningful education.
             </p>
@@ -1610,8 +1664,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">🤝</div>
-                <h3>Truth</h3>
-                <p>
+                <h3 data-i18n="values.v1">Truth</h3>
+                <p data-i18n="values.v1d">
                     Encouraging honesty, integrity and responsibility
                     in every aspect of student life.
                 </p>
@@ -1619,8 +1673,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">❤️</div>
-                <h3>Service</h3>
-                <p>
+                <h3 data-i18n="values.v2">Service</h3>
+                <p data-i18n="values.v2d">
                     Teaching students to care for others and contribute
                     positively to their community.
                 </p>
@@ -1628,8 +1682,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">🌱</div>
-                <h3>Humility</h3>
-                <p>
+                <h3 data-i18n="values.v3">Humility</h3>
+                <p data-i18n="values.v3d">
                     Developing respect, kindness, gratitude and a
                     willingness to learn.
                 </p>
@@ -1637,8 +1691,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">🎯</div>
-                <h3>Discipline</h3>
-                <p>
+                <h3 data-i18n="values.v4">Discipline</h3>
+                <p data-i18n="values.v4d">
                     Building punctuality, responsibility and positive
                     habits for lifelong success.
                 </p>
@@ -1646,8 +1700,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">🌍</div>
-                <h3>Respect</h3>
-                <p>
+                <h3 data-i18n="values.v5">Respect</h3>
+                <p data-i18n="values.v5d">
                     Creating a school community where everyone is treated
                     with dignity and respect.
                 </p>
@@ -1655,8 +1709,8 @@
 
             <div class="value-card reveal">
                 <div class="value-icon">💙</div>
-                <h3>Compassion</h3>
-                <p>
+                <h3 data-i18n="values.v6">Compassion</h3>
+                <p data-i18n="values.v6d">
                     Encouraging students to understand others and respond
                     with kindness.
                 </p>
@@ -1679,11 +1733,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">Learning</div>
+            <div class="eyebrow" data-i18n="acad.eyebrow">Learning</div>
 
-            <h2>Academic Excellence</h2>
+            <h2 data-i18n="acad.h2">Academic Excellence</h2>
 
-            <p>
+            <p data-i18n="acad.p">
                 We focus on strong academic foundations while helping
                 students become confident and independent learners.
             </p>
@@ -1693,54 +1747,54 @@
         <div class="academic-grid">
 
             <div class="academic-card reveal">
-                <div class="number">01</div>
-                <h3>Early Learning</h3>
-                <p>
+                <div class="number" data-i18n="acad.c1n">01</div>
+                <h3 data-i18n="acad.c1">Early Learning</h3>
+                <p data-i18n="acad.c1d">
                     Nursery, LKG and UKG programmes designed to build
                     foundational learning and confidence.
                 </p>
             </div>
 
             <div class="academic-card reveal">
-                <div class="number">02</div>
-                <h3>Primary Education</h3>
-                <p>
+                <div class="number" data-i18n="acad.c2n">02</div>
+                <h3 data-i18n="acad.c2">Primary Education</h3>
+                <p data-i18n="acad.c2d">
                     Classes I–V focus on strong fundamentals, language,
                     mathematics, science and social development.
                 </p>
             </div>
 
             <div class="academic-card reveal">
-                <div class="number">03</div>
-                <h3>Middle School</h3>
-                <p>
+                <div class="number" data-i18n="acad.c3n">03</div>
+                <h3 data-i18n="acad.c3">Middle School</h3>
+                <p data-i18n="acad.c3d">
                     Classes VI–VIII encourage deeper understanding,
                     critical thinking and independent learning.
                 </p>
             </div>
 
             <div class="academic-card reveal">
-                <div class="number">04</div>
-                <h3>Assessments</h3>
-                <p>
+                <div class="number" data-i18n="acad.c4n">04</div>
+                <h3 data-i18n="acad.c4">Assessments</h3>
+                <p data-i18n="acad.c4d">
                     Unit tests, formative assessments, half-yearly and
                     annual examinations support continuous progress.
                 </p>
             </div>
 
             <div class="academic-card reveal">
-                <div class="number">05</div>
-                <h3>Activity-Based Learning</h3>
-                <p>
+                <div class="number" data-i18n="acad.c5n">05</div>
+                <h3 data-i18n="acad.c5">Activity-Based Learning</h3>
+                <p data-i18n="acad.c5d">
                     Classroom activities and practical learning make
                     education engaging and meaningful.
                 </p>
             </div>
 
             <div class="academic-card reveal">
-                <div class="number">06</div>
-                <h3>Student Support</h3>
-                <p>
+                <div class="number" data-i18n="acad.c6n">06</div>
+                <h3 data-i18n="acad.c6">Student Support</h3>
+                <p data-i18n="acad.c6d">
                     Teachers work closely with students and parents to
                     identify learning needs and provide support.
                 </p>
@@ -1763,11 +1817,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">Beyond Classroom</div>
+            <div class="eyebrow" data-i18n="activities.eyebrow">Beyond Classroom</div>
 
-            <h2>Activities & Experiences</h2>
+            <h2 data-i18n="activities.h2">Activities & Experiences</h2>
 
-            <p>
+            <p data-i18n="activities.p">
                 Students learn, explore, compete and create through
                 meaningful activities throughout the year.
             </p>
@@ -1780,8 +1834,8 @@
                  style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80')">
 
                 <div class="activity-content">
-                    <h3>Sports</h3>
-                    <p>Fitness • Teamwork • Sportsmanship</p>
+                    <h3 data-i18n="activities.a1">Sports</h3>
+                    <p data-i18n="activities.a1d">Fitness • Teamwork • Sportsmanship</p>
                 </div>
 
             </div>
@@ -1790,8 +1844,8 @@
                  style="background-image:url('https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=700&q=80')">
 
                 <div class="activity-content">
-                    <h3>Creative Learning</h3>
-                    <p>Art • Creativity • Expression</p>
+                    <h3 data-i18n="activities.a2">Creative Learning</h3>
+                    <p data-i18n="activities.a2d">Art • Creativity • Expression</p>
                 </div>
 
             </div>
@@ -1800,8 +1854,8 @@
                  style="background-image:url('https://images.unsplash.com/photo-1509099836639-18ba02c6c56d?auto=format&fit=crop&w=700&q=80')">
 
                 <div class="activity-content">
-                    <h3>Community</h3>
-                    <p>Service • Responsibility • Care</p>
+                    <h3 data-i18n="activities.a3">Community</h3>
+                    <p data-i18n="activities.a3d">Service • Responsibility • Care</p>
                 </div>
 
             </div>
@@ -1810,8 +1864,8 @@
                  style="background-image:url('https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=700&q=80')">
 
                 <div class="activity-content">
-                    <h3>Fun & Learning</h3>
-                    <p>Activities • Friendship • Confidence</p>
+                    <h3 data-i18n="activities.a4">Fun & Learning</h3>
+                    <p data-i18n="activities.a4d">Activities • Friendship • Confidence</p>
                 </div>
 
             </div>
@@ -1833,11 +1887,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">School Life</div>
+            <div class="eyebrow" data-i18n="events.eyebrow">School Life</div>
 
-            <h2>Events & Programmes</h2>
+            <h2 data-i18n="events.h2">Events & Programmes</h2>
 
-            <p>
+            <p data-i18n="events.p">
                 Learning becomes memorable through celebrations,
                 competitions and community programmes.
             </p>
@@ -1854,13 +1908,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e1d">
                         Annual Event
                     </span>
 
-                    <h3>20th Annual Function</h3>
+                    <h3 data-i18n="events.e1">20th Annual Function</h3>
 
-                    <p>
+                    <p data-i18n="events.e1t">
                         A special celebration providing students with
                         opportunities to showcase talent and creativity.
                     </p>
@@ -1878,13 +1932,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e2d">
                         Sports
                     </span>
 
-                    <h3>Sports Day</h3>
+                    <h3 data-i18n="events.e2">Sports Day</h3>
 
-                    <p>
+                    <p data-i18n="events.e2t">
                         Physical activities that promote fitness,
                         teamwork, discipline and sportsmanship.
                     </p>
@@ -1902,13 +1956,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e3d">
                         Environment
                     </span>
 
-                    <h3>Plantation Drive</h3>
+                    <h3 data-i18n="events.e3">Plantation Drive</h3>
 
-                    <p>
+                    <p data-i18n="events.e3t">
                         Students learn about environmental responsibility
                         through plantation and awareness activities.
                     </p>
@@ -1926,13 +1980,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e4d">
                         Student Life
                     </span>
 
-                    <h3>Fun-Day Market</h3>
+                    <h3 data-i18n="events.e4">Fun-Day Market</h3>
 
-                    <p>
+                    <p data-i18n="events.e4t">
                         Interactive activities designed to develop
                         teamwork, responsibility and creativity.
                     </p>
@@ -1950,13 +2004,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e5d">
                         Awareness
                     </span>
 
-                    <h3>Farmers' Day</h3>
+                    <h3 data-i18n="events.e5">Farmers' Day</h3>
 
-                    <p>
+                    <p data-i18n="events.e5t">
                         Students learn about agriculture and the
                         important role of farmers in society.
                     </p>
@@ -1974,13 +2028,13 @@
 
                 <div class="event-body">
 
-                    <span class="event-date">
+                    <span class="event-date" data-i18n="events.e6d">
                         Partnership
                     </span>
 
-                    <h3>Parent-Teacher Meetings</h3>
+                    <h3 data-i18n="events.e6">Parent-Teacher Meetings</h3>
 
-                    <p>
+                    <p data-i18n="events.e6t">
                         Regular communication helps parents and teachers
                         support each child's development.
                     </p>
@@ -2008,19 +2062,19 @@
 
             <div class="reveal">
 
-                <div class="eyebrow" style="color:#ffd878;">
+                <div class="eyebrow" style="color:#ffd878;" data-i18n="scholarship.eyebrow">
                     Educational Support
                 </div>
 
-                <h2>Bright Futures Begin Here.</h2>
+                <h2 data-i18n="scholarship.h2">Bright Futures Begin Here.</h2>
 
-                <p>
+                <p data-i18n="scholarship.p">
                     For the 2026–27 academic session, the school promoted
                     scholarship opportunities providing educational support
                     for eligible students.
                 </p>
 
-                <a href="#admission" class="btn btn-primary">
+                <a href="#admission" class="btn btn-primary" data-i18n="scholarship.btn">
                     Enquire About Admissions
                 </a>
 
@@ -2028,16 +2082,16 @@
 
             <div class="scholarship-card reveal">
 
-                <strong>50</strong>
+                <strong data-i18n="scholarship.card.n">50</strong>
 
-                <span>
+                <span data-i18n="scholarship.card.t">
                     Scholarship Seats promoted for
                     Nursery to Class 4
                 </span>
 
                 <hr style="margin:20px 0;border:0;border-top:1px solid #eee;">
 
-                <b>2026–27 Academic Session</b>
+                <b data-i18n="scholarship.card.y">2026–27 Academic Session</b>
 
             </div>
 
@@ -2058,11 +2112,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">School Experience</div>
+            <div class="eyebrow" data-i18n="facilities.eyebrow">School Experience</div>
 
-            <h2>Our Learning Environment</h2>
+            <h2 data-i18n="facilities.h2">Our Learning Environment</h2>
 
-            <p>
+            <p data-i18n="facilities.p">
                 We aim to create an environment where students feel safe,
                 supported, respected and encouraged.
             </p>
@@ -2073,50 +2127,50 @@
 
             <div class="facility reveal">
                 <div class="facility-icon">📚</div>
-                <h3>Academic Learning</h3>
-                <p>Strong foundations and structured learning.</p>
+                <h3 data-i18n="facilities.f1">Academic Learning</h3>
+                <p data-i18n="facilities.f1d">Strong foundations and structured learning.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">💻</div>
-                <h3>Digital Growth</h3>
-                <p>Technology-enabled school communication.</p>
+                <h3 data-i18n="facilities.f2">Digital Growth</h3>
+                <p data-i18n="facilities.f2d">Technology-enabled school communication.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">⚽</div>
-                <h3>Sports</h3>
-                <p>Physical development and teamwork.</p>
+                <h3 data-i18n="facilities.f3">Sports</h3>
+                <p data-i18n="facilities.f3d">Physical development and teamwork.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">🎨</div>
-                <h3>Creative Activities</h3>
-                <p>Opportunities for creativity and expression.</p>
+                <h3 data-i18n="facilities.f4">Creative Activities</h3>
+                <p data-i18n="facilities.f4d">Opportunities for creativity and expression.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">🌱</div>
-                <h3>Environment</h3>
-                <p>Awareness of nature and sustainability.</p>
+                <h3 data-i18n="facilities.f5">Environment</h3>
+                <p data-i18n="facilities.f5d">Awareness of nature and sustainability.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">🚌</div>
-                <h3>School Transport</h3>
-                <p>Transport communication and arrangements.</p>
+                <h3 data-i18n="facilities.f6">School Transport</h3>
+                <p data-i18n="facilities.f6d">Transport communication and arrangements.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">👨‍👩‍👧</div>
-                <h3>Parent Partnership</h3>
-                <p>Regular communication with families.</p>
+                <h3 data-i18n="facilities.f7">Parent Partnership</h3>
+                <p data-i18n="facilities.f7d">Regular communication with families.</p>
             </div>
 
             <div class="facility reveal">
                 <div class="facility-icon">❤️</div>
-                <h3>Student Welfare</h3>
-                <p>Focus on safety, care and well-being.</p>
+                <h3 data-i18n="facilities.f8">Student Welfare</h3>
+                <p data-i18n="facilities.f8d">Focus on safety, care and well-being.</p>
             </div>
 
         </div>
@@ -2138,17 +2192,17 @@
 
             <div class="admission-content reveal">
 
-                <div class="eyebrow">Admissions 2026–27</div>
+                <div class="eyebrow" data-i18n="adm.eyebrow">Admissions 2026–27</div>
 
-                <h2>Give Your Child a Strong Beginning.</h2>
+                <h2 data-i18n="adm.h2">Give Your Child a Strong Beginning.</h2>
 
-                <p>
+                <p data-i18n="adm.p">
                     Admissions are available from Nursery onwards.
                     Connect with our school team to learn more about
                     admission procedures, classes and availability.
                 </p>
 
-                <h3 style="color:var(--primary);">
+                <h3 style="color:var(--primary);" data-i18n="adm.h3classes">
                     Classes
                 </h3>
 
@@ -2170,7 +2224,8 @@
 
                 <button
                     class="btn btn-primary"
-                    onclick="openModal()">
+                    onclick="openModal()"
+                    data-i18n="adm.btn">
 
                     Request Admission Information
 
@@ -2181,17 +2236,18 @@
 
             <div class="admission-card reveal">
 
-                <h3>Admission Enquiry</h3>
+                <h3 data-i18n="adm.form.h">Admission Enquiry</h3>
 
                 <form id="admissionForm">
 
                     <div class="form-group">
 
-                        <label>Parent / Guardian Name</label>
+                        <label data-i18n="adm.form.parent">Parent / Guardian Name</label>
 
                         <input
                             type="text"
                             id="parentName"
+                            data-i18n="adm.form.parent"
                             placeholder="Enter your name"
                             required>
 
@@ -2199,11 +2255,12 @@
 
                     <div class="form-group">
 
-                        <label>Student Name</label>
+                        <label data-i18n="adm.form.student">Student Name</label>
 
                         <input
                             type="text"
                             id="studentName"
+                            data-i18n="adm.form.student"
                             placeholder="Enter student's name"
                             required>
 
@@ -2211,22 +2268,22 @@
 
                     <div class="form-group">
 
-                        <label>Class</label>
+                        <label data-i18n="adm.form.class">Class</label>
 
-                        <select id="className" required>
+                        <select id="className" data-i18n="adm.form.class" required>
 
-                            <option value="">Select Class</option>
-                            <option>Nursery</option>
-                            <option>LKG</option>
-                            <option>UKG</option>
-                            <option>Class I</option>
-                            <option>Class II</option>
-                            <option>Class III</option>
-                            <option>Class IV</option>
-                            <option>Class V</option>
-                            <option>Class VI</option>
-                            <option>Class VII</option>
-                            <option>Class VIII</option>
+                            <option value="" data-i18n="adm.form.classph">Select Class</option>
+                            <option data-i18n="class.nur">Nursery</option>
+                            <option data-i18n="class.lkg">LKG</option>
+                            <option data-i18n="class.ukg">UKG</option>
+                            <option data-i18n="class.1">Class I</option>
+                            <option data-i18n="class.2">Class II</option>
+                            <option data-i18n="class.3">Class III</option>
+                            <option data-i18n="class.4">Class IV</option>
+                            <option data-i18n="class.5">Class V</option>
+                            <option data-i18n="class.6">Class VI</option>
+                            <option data-i18n="class.7">Class VII</option>
+                            <option data-i18n="class.8">Class VIII</option>
 
                         </select>
 
@@ -2234,11 +2291,12 @@
 
                     <div class="form-group">
 
-                        <label>Phone Number</label>
+                        <label data-i18n="adm.form.phone">Phone Number</label>
 
                         <input
                             type="tel"
                             id="phone"
+                            data-i18n="adm.form.phone"
                             placeholder="Enter phone number"
                             required>
 
@@ -2246,16 +2304,17 @@
 
                     <div class="form-group">
 
-                        <label>Message</label>
+                        <label data-i18n="adm.form.msg">Message</label>
 
                         <textarea
                             id="message"
+                            data-i18n="adm.form.msg"
                             rows="3"
                             placeholder="Your enquiry"></textarea>
 
                     </div>
 
-                    <button class="btn btn-primary" style="width:100%;">
+                    <button class="btn btn-primary" style="width:100%;" data-i18n="adm.form.submit">
                         Submit Enquiry
                     </button>
 
@@ -2280,11 +2339,11 @@
 
         <div class="section-heading reveal">
 
-            <div class="eyebrow">Get In Touch</div>
+            <div class="eyebrow" data-i18n="contact.eyebrow">Get In Touch</div>
 
-            <h2>Contact Our School</h2>
+            <h2 data-i18n="contact.h2">Contact Our School</h2>
 
-            <p>
+            <p data-i18n="contact.p">
                 We would be happy to hear from parents, students and
                 members of our community.
             </p>
@@ -2300,8 +2359,8 @@
                     <div class="contact-icon">📍</div>
 
                     <div>
-                        <h4>School Location</h4>
-                        <p>
+                        <h4 data-i18n="contact.c1h">School Location</h4>
+                        <p data-i18n="contact.c1t">
                             Abhanpur, Chhattisgarh, India
                         </p>
                     </div>
@@ -2313,8 +2372,8 @@
                     <div class="contact-icon">🎓</div>
 
                     <div>
-                        <h4>School Code</h4>
-                        <p>
+                        <h4 data-i18n="contact.c2h">School Code</h4>
+                        <p data-i18n="contact.c2t">
                             22110608816
                         </p>
                     </div>
@@ -2326,8 +2385,8 @@
                     <div class="contact-icon">📚</div>
 
                     <div>
-                        <h4>Medium</h4>
-                        <p>
+                        <h4 data-i18n="contact.c3h">Medium</h4>
+                        <p data-i18n="contact.c3t">
                             English Medium
                         </p>
                     </div>
@@ -2339,7 +2398,7 @@
                     <div class="contact-icon">🏫</div>
 
                     <div>
-                        <h4>Phone Number</h4>
+                        <h4 data-i18n="contact.c4h">Phone Number</h4>
                         <p>
                             <a href="tel:9131295422">9131295422</a>,
                             <a href="tel:7477258422">7477258422</a>
@@ -2353,13 +2412,14 @@
                     <div class="contact-icon">💬</div>
 
                     <div>
-                        <h4>WhatsApp</h4>
-                        <p>Chat with school administration</p>
+                        <h4 data-i18n="contact.c5h">WhatsApp</h4>
+                        <p data-i18n="contact.c5t">Chat with school administration</p>
                         <a
                             href="https://wa.me/919131295422?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Zarephath%20Mission%20High%20School"
                             target="_blank"
                             rel="noopener"
-                            class="whatsapp-btn">
+                            class="whatsapp-btn"
+                            data-i18n="contact.c5btn">
                             💬 Chat on WhatsApp
                         </a>
                     </div>
@@ -2400,22 +2460,22 @@
                 <div class="brand">
 
                     <div class="logo">
-                <img src="images/logo.png" alt="Zarephath Mission High School Logo">
-            </div>
+                        <img src="images/logo.png" alt="Zarephath Mission High School Logo">
+                    </div>
 
                     <div class="brand-text">
-                        <strong style="color:white;">
+                        <strong style="color:white;" data-i18n="brand.school">
                             Zarephath Mission
                         </strong>
 
-                        <small style="color:#aebed2;">
+                        <small style="color:#aebed2;" data-i18n="brand.place">
                             HIGH SCHOOL • ABHANPUR
                         </small>
                     </div>
 
                 </div>
 
-                <p>
+                <p data-i18n="footer.about">
                     Building knowledge, developing character and
                     inspiring young minds through truth, service
                     and humility.
@@ -2426,13 +2486,13 @@
 
             <div>
 
-                <h4>Explore</h4>
+                <h4 data-i18n="footer.explore">Explore</h4>
 
                 <ul>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#academics">Academics</a></li>
-                    <li><a href="#activities">Activities</a></li>
-                    <li><a href="#events">Events</a></li>
+                    <li><a href="#about" data-i18n="footer.e1">About Us</a></li>
+                    <li><a href="#academics" data-i18n="footer.e2">Academics</a></li>
+                    <li><a href="#activities" data-i18n="footer.e3">Activities</a></li>
+                    <li><a href="#events" data-i18n="footer.e4">Events</a></li>
                 </ul>
 
             </div>
@@ -2440,12 +2500,12 @@
 
             <div>
 
-                <h4>Admissions</h4>
+                <h4 data-i18n="footer.admission">Admissions</h4>
 
                 <ul>
-                    <li><a href="#admission">Admission 2026–27</a></li>
-                    <li><a href="#admission">Scholarship</a></li>
-                    <li><a href="#contact">Contact School</a></li>
+                    <li><a href="#admission" data-i18n="footer.a1">Admission 2026–27</a></li>
+                    <li><a href="#admission" data-i18n="footer.a2">Scholarship</a></li>
+                    <li><a href="#contact" data-i18n="footer.a3">Contact School</a></li>
                 </ul>
 
             </div>
@@ -2453,12 +2513,12 @@
 
             <div>
 
-                <h4>School</h4>
+                <h4 data-i18n="footer.school">School</h4>
 
                 <ul>
-                    <li><a href="#about">Our Values</a></li>
-                    <li><a href="#events">School Events</a></li>
-                    <li><a href="#contact">Location</a></li>
+                    <li><a href="#about" data-i18n="footer.s1">Our Values</a></li>
+                    <li><a href="#events" data-i18n="footer.s2">School Events</a></li>
+                    <li><a href="#contact" data-i18n="footer.s3">Location</a></li>
                 </ul>
 
             </div>
@@ -2468,12 +2528,14 @@
         <div class="footer-bottom">
 
             © <span id="year"></span>
+            <span data-i18n="footer.copy">
             Zarephath Mission High School, Abhanpur.
             All Rights Reserved.
+            </span>
 
             <br>
 
-            <span>
+            <span data-i18n="footer.moto">
                 Truth • Service • Humility
             </span>
 
@@ -2496,21 +2558,21 @@
             ×
         </button>
 
-        <div class="eyebrow">
+        <div class="eyebrow" data-i18n="modal.eyebrow">
             Admission Enquiry
         </div>
 
-        <h2 style="color:var(--primary);margin-bottom:10px;">
+        <h2 style="color:var(--primary);margin-bottom:10px;" data-i18n="modal.h2">
             Thank You!
         </h2>
 
-        <p style="color:var(--gray);margin-bottom:20px;">
+        <p style="color:var(--gray);margin-bottom:20px;" data-i18n="modal.p">
             Your admission enquiry has been received in this demo.
             Connect this form to your school's email, WhatsApp,
             Firebase or backend to receive real enquiries.
         </p>
 
-        <button class="btn btn-primary" onclick="closeModal()">
+        <button class="btn btn-primary" onclick="closeModal()" data-i18n="modal.btn">
             Close
         </button>
 
@@ -2539,6 +2601,294 @@
 
 
 <script>
+
+    /* =========================
+       HINDI TRANSLATION DICTIONARY
+    ========================= */
+
+    const translations = {
+        hi: {
+            "top.location": "📍 आभनपुर, छत्तीसगढ़",
+            "top.medium": "🎓 अंग्रेजी माध्यम विद्यालय",
+            "top.classes": "📚 नर्सरी से कक्षा VIII तक",
+            "top.session": "शैक्षिक सत्र 2026–27",
+            "nav.home": "होम",
+            "nav.about": "परिचय",
+            "nav.academics": "शिक्षा",
+            "nav.activities": "गतिविधियाँ",
+            "nav.events": "कार्यक्रम",
+            "nav.admission": "प्रवेश",
+            "nav.contact": "संपर्क",
+            "nav.apply": "अभी आवेदन करें",
+            "brand.school": "ज़ारेफ़ाथ मिशन",
+            "brand.place": "हाई स्कूल • आभनपुर",
+            "hero.badge": "✨ ज़ारेफ़ाथ मिशन हाई स्कूल में आपका स्वागत है",
+            "hero.h1": "ज़ारेफ़ाथ मिशन हाई स्कूल<br><span>चरित्र का विकास।</span>",
+            "hero.p": "आभनपुर का एक अंग्रेजी माध्यम विद्यालय जो शैक्षिक उत्कृष्टता, चरित्र निर्माण, रचनात्मकता, अनुशासन और सेवा के प्रति प्रतिबद्ध है।",
+            "hero.btn1": "हमारा विद्यालय जानें →",
+            "hero.btn2": "प्रवेश सूचना",
+            "stats.s1": "250",
+            "stats.s1t": "पंजीकृत विद्यार्थी",
+            "stats.s2": "10",
+            "stats.s2t": "विद्यालय कक्षाएँ",
+            "stats.s3": "20",
+            "stats.s3t": "वार्षिक समारोह",
+            "stats.s4": "50",
+            "stats.s4t": "छात्रवृत्ति सीटें हर वार्ष",
+            "about.eyebrow": "हमारे विद्यालय के बारे में",
+            "about.h3": "उद्देश्य और मूल्यों के साथ शिक्षा",
+            "about.p1": "ज़ारेफ़ाथ मिशन हाई स्कूल आभनपुर, छत्तीसगढ़ का एक अंग्रेजी माध्यम विद्यालय है, जो सुरक्षित, अनुशासित और संवेदनशील वातावरण में गुणवत्तापूर्ण शिक्षा प्रदान करने के प्रति प्रतिबद्ध है।",
+            "about.p2": "हमारा मानना है कि शिक्षा से बच्चे का शैक्षणिक, शारीरिक, सामाजिक, भावनात्मक और नैतिक रूप से समग्र विकास होना चाहिए।",
+            "about.c1": "गुणवत्तापूर्ण अंग्रेजी माध्यम शिक्षा",
+            "about.c2": "मूल्य-आधारित सीखना",
+            "about.c3": "विद्यार्थियों का समग्र विकास",
+            "about.c4": "सुरक्षित और सहायक वातावरण",
+            "about.card.school": "ZMHS",
+            "about.card.text": "सत्य, सेवा और विनम्रता के माध्यम से साथ मिलकर बढ़ते हुए।",
+            "values.eyebrow": "हमारी नींव",
+            "values.h2": "हमारे मुख्य मूल्य",
+            "values.p": "हमारे विद्यालय की नींव मजबूत चरित्र, उत्तरदायी नागरिकता और अर्थपूर्ण शिक्षा पर बनी हुई है।",
+            "values.v1": "सत्य",
+            "values.v1d": "विद्यार्थी जीवन के हर पहलू में ईमानदारी, सत्यता और उत्तरदायित्व को प्रोत्साहित करना।",
+            "values.v2": "सेवा",
+            "values.v2d": "विद्यार्थियों को दूसरों की परवाह करना और समुदाय में सकारात्मक योगदान देना सिखाना।",
+            "values.v3": "विनम्रता",
+            "values.v3d": "सम्मान, दयालुता, कृतज्ञता और सीखने की इच्छा विकसित करना।",
+            "values.v4": "अनुशासन",
+            "values.v4d": "समय की पाबंदी, उत्तरदायित्व और आजीवन सफलता के लिए सकारात्मक आदतें बनाना।",
+            "values.v5": "सम्मान",
+            "values.v5d": "ऐसा विद्यालय समुदाय बनाना जहाँ हर व्यक्ति के साथ गरिमा और सम्मान का व्यवहार हो।",
+            "values.v6": "करुणा",
+            "values.v6d": "विद्यार्थियों को दूसरों को समझना और दयालुता के साथ प्रतिक्रिया देने के लिए प्रोत्साहित करना।",
+            "acad.eyebrow": "सीखना",
+            "acad.h2": "शैक्षिक उत्कृष्टता",
+            "acad.p": "हम मजबूत शैक्षिक नींव पर ध्यान केंद्रित करते हुए विद्यार्थियों को आत्मविश्वासी और स्वतंत्र शिक्षार्थी बनाने की कोशिश करते हैं।",
+            "acad.c1n": "01",
+            "acad.c1": "प्रारंभिक शिक्षा",
+            "acad.c1d": "नर्सरी, LKG और UKG कार्यक्रम आधारभूत सीखने और आत्मविश्वास बनाने के लिए डिज़ाइन किए गए हैं।",
+            "acad.c2n": "02",
+            "acad.c2": "प्राथमिक शिक्षा",
+            "acad.c2d": "कक्षा I–V में मजबूत बुनियाद, भाषा, गणित, विज्ञान और सामाजिक विकास पर ध्यान दिया जाता है।",
+            "acad.c3n": "03",
+            "acad.c3": "माध्यमिक विद्यालय",
+            "acad.c3d": "कक्षा VI–VIII गहन समझ, आलोचनात्मक सोच और स्वतंत्र सीखने को प्रोत्साहित करती हैं।",
+            "acad.c4n": "04",
+            "acad.c4": "मूल्यांकन",
+            "acad.c4d": "इकाई परीक्षण, निर्माणात्मक मूल्यांकन, अर्धवार्षिक और वार्षिक परीक्षाएँ निरंतर प्रगति को सहायक बनाती हैं।",
+            "acad.c5n": "05",
+            "acad.c5": "गतिविधि-आधारित सीखना",
+            "acad.c5d": "कक्षा की गतिविधियाँ और व्यावहारिक सीखना शिक्षा को रोचक और अर्थपूर्ण बनाती हैं।",
+            "acad.c6n": "06",
+            "acad.c6": "विद्यार्थी सहायता",
+            "acad.c6d": "शिक्षक विद्यार्थियों और अभिभावकों के साथ बारीकी से काम करते हैं ताकि सीखने की आवश्यकताओं को पहचानकर सहायता मिल सके।",
+            "students.eyebrow": "2026–27",
+            "students.h2": "विद्यार्थी संख्या",
+            "students.p": "शैक्षिक सत्र 2026–27 के लिए वर्तमान पंजीकृत विद्यार्थी नामांकन।",
+            "activities.eyebrow": "कक्षा से बाहर",
+            "activities.h2": "गतिविधियाँ और अनुभव",
+            "activities.p": "विद्यार्थी पूरे वर्ष अर्थपूर्ण गतिविधियों के माध्यम से सीखते हैं, खोजते हैं, प्रतिस्पर्धा करते हैं और रचते हैं।",
+            "activities.a1": "खेलकूद",
+            "activities.a1d": "फिटनेस • टीमवर्क • खेल भावना",
+            "activities.a2": "रचनात्मक सीखना",
+            "activities.a2d": "कला • रचनात्मकता • अभिव्यक्ति",
+            "activities.a3": "समुदाय",
+            "activities.a3d": "सेवा • उत्तरदायित्व • परवाह",
+            "activities.a4": "मज़े और सीखना",
+            "activities.a4d": "गतिविधियाँ • दोस्ती • आत्मविश्वास",
+            "events.eyebrow": "विद्यालय जीवन",
+            "events.h2": "कार्यक्रम और आयोजन",
+            "events.p": "समारोह, प्रतियोगिताएँ और सामुदायिक कार्यक्रमों के माध्यम से सीखना स्मरणीय हो जाता है।",
+            "events.e1d": "वार्षिक आयोजन",
+            "events.e1": "20वाँ वार्षिक समारोह",
+            "events.e1t": "एक विशेष समारोह जो विद्यार्थियों को प्रतिभा और रचनात्मकता दिखाने का अवसर प्रदान करता है।",
+            "events.e2d": "खेलकूद",
+            "events.e2": "खेल दिवस",
+            "events.e2t": "शारीरिक गतिविधियाँ जो फिटनेस, टीमवर्क, अनुशासन और खेल भावना को बढ़ावा देती हैं।",
+            "events.e3d": "पर्यावरण",
+            "events.e3": "वृक्षारोपण अभियान",
+            "events.e3t": "विद्यार्थियों को वृक्षारोपण और जागरूकता गतिविधियों के माध्यम से पर्यावरणीय उत्तरदायित्व के बारे में सीखना पड़ता है।",
+            "events.e4d": "विद्यार्थी जीवन",
+            "events.e4": "मज़ेदार दिवस बाज़ार",
+            "events.e4t": "टीमवर्क, उत्तरदायित्व और रचनात्मकता विकसित करने के लिए डिज़ाइन की गई अंतःक्रियात्मक गतिविधियाँ।",
+            "events.e5d": "जागरूकता",
+            "events.e5": "किसान दिवस",
+            "events.e5t": "विद्यार्थियों को कृषि और समाज में किसानों की महत्वपूर्ण भूमिका के बारे में सीखना पड़ता है।",
+            "events.e6d": "साझेदारी",
+            "events.e6": "अभिभावक-शिक्षक बैठक",
+            "events.e6t": "नियमित संवाद से अभिभावक और शिक्षक हर बच्चे के विकास में मदद करते हैं।",
+            "scholarship.eyebrow": "शैक्षिक सहायता",
+            "scholarship.h2": "सुनहरे भविष्य की शुरुआत यहाँ होती है।",
+            "scholarship.p": "शैक्षिक सत्र 2026–27 के लिए विद्यालय ने पात्र विद्यार्थियों के लिए शैक्षिक सहायता प्रदान करने वाले छात्रवृत्ति अवसरों को बढ़ावा दिया।",
+            "scholarship.btn": "प्रवेश के बारे में पूछताछ करें",
+            "scholarship.card.n": "50",
+            "scholarship.card.t": "नर्सरी से कक्षा 4 तक के लिए छात्रवृत्ति सीटें बढ़ाई गईं",
+            "scholarship.card.y": "शैक्षिक सत्र 2026–27",
+            "facilities.eyebrow": "विद्यालय का अनुभव",
+            "facilities.h2": "हमारा सीखने का वातावरण",
+            "facilities.p": "हम ऐसा वातावरण बनाने की कोशिश करते हैं जहाँ विद्यार्थी सुरक्षित, सहायक, सम्मानित और प्रोत्साहित महसूस करें।",
+            "facilities.f1": "शैक्षिक सीखना",
+            "facilities.f1d": "मजबूत नींव और संरचित सीखना।",
+            "facilities.f2": "डिजिटल विकास",
+            "facilities.f2d": "टेक्नोलॉजी-सक्षम विद्यालय संचार।",
+            "facilities.f3": "खेलकूद",
+            "facilities.f3d": "शारीरिक विकास और टीमवर्क।",
+            "facilities.f4": "रचनात्मक गतिविधियाँ",
+            "facilities.f4d": "रचनात्मकता और अभिव्यक्ति के अवसर।",
+            "facilities.f5": "पर्यावरण",
+            "facilities.f5d": "प्रकृति और स्थिरता के प्रति जागरूकता।",
+            "facilities.f6": "विद्यालय यातायात",
+            "facilities.f6d": "यातायात संचार और प्रबंधन।",
+            "facilities.f7": "अभिभावक साझेदारी",
+            "facilities.f7d": "परिवारों के साथ नियमित संवाद।",
+            "facilities.f8": "विद्यार्थी कल्याण",
+            "facilities.f8d": "सुरक्षा, देखभाल और भलाई पर ध्यान।",
+            "adm.eyebrow": "प्रवेश 2026–27",
+            "adm.h2": "अपने बच्चे को एक मजबूत शुरुआत दें।",
+            "adm.p": "नर्सरी से ही प्रवेश उपलब्ध हैं। प्रवेश प्रक्रिया, कक्षाओं और उपलब्धता के बारे में और जानने के लिए हमारी विद्यालय टीम से संपर्क करें।",
+            "adm.h3classes": "कक्षाएँ",
+            "adm.btn": "प्रवेश सूचना अनुरोध करें",
+            "adm.form.h": "प्रवेश सूचना",
+            "adm.form.parent": "अभिभावक / अभिभावक का नाम",
+            "adm.form.parentph": "अपना नाम दर्ज करें",
+            "adm.form.student": "विद्यार्थी का नाम",
+            "adm.form.studentph": "विद्यार्थी का नाम दर्ज करें",
+            "adm.form.class": "कक्षा",
+            "adm.form.classph": "कक्षा चुनें",
+            "adm.form.phone": "फ़ोन नंबर",
+            "adm.form.phoneph": "फ़ोन नंबर दर्ज करें",
+            "adm.form.msg": "संदेश",
+            "adm.form.msgph": "आपकी सूचना",
+            "adm.form.submit": "सूचना भेजें",
+            "class.nur": "नर्सरी",
+            "class.lkg": "LKG",
+            "class.ukg": "UKG",
+            "class.1": "कक्षा I",
+            "class.2": "कक्षा II",
+            "class.3": "कक्षा III",
+            "class.4": "कक्षा IV",
+            "class.5": "कक्षा V",
+            "class.6": "कक्षा VI",
+            "class.7": "कक्षा VII",
+            "class.8": "कक्षा VIII",
+            "contact.eyebrow": "संपर्क में रहें",
+            "contact.h2": "हमारे विद्यालय से संपर्क करें",
+            "contact.p": "हम अभिभावकों, विद्यार्थियों और अपने समुदाय के सदस्यों से सुनकर खुश होंगे।",
+            "contact.c1h": "विद्यालय स्थान",
+            "contact.c1t": "आभनपुर, छत्तीसगढ़, भारत",
+            "contact.c2h": "विद्यालय कोड",
+            "contact.c2t": "22110608816",
+            "contact.c3h": "माध्यम",
+            "contact.c3t": "अंग्रेजी माध्यम",
+            "contact.c4h": "फ़ोन नंबर",
+            "contact.c5h": "व्हाट्सएप",
+            "contact.c5t": "विद्यालय प्रशासन से चैट करें",
+            "contact.c5btn": "💬 व्हाट्सएप पर चैट करें",
+            "footer.about": "ज्ञान का निर्माण, चरित्र का विकास और सत्य, सेवा व विनम्रता के माध्यम से युवा मनों को प्रेरित करना।",
+            "footer.explore": "खोजें",
+            "footer.e1": "हमारे बारे में",
+            "footer.e2": "शिक्षा",
+            "footer.e3": "गतिविधियाँ",
+            "footer.e4": "कार्यक्रम",
+            "footer.admission": "प्रवेश",
+            "footer.a1": "प्रवेश 2026–27",
+            "footer.a2": "छात्रवृत्ति",
+            "footer.a3": "विद्यालय से संपर्क",
+            "footer.school": "विद्यालय",
+            "footer.s1": "हमारे मूल्य",
+            "footer.s2": "विद्यालय कार्यक्रम",
+            "footer.s3": "स्थान",
+            "footer.copy": "ज़ारेफ़ाथ मिशन हाई स्कूल, आभनपुर। सर्वाधिकार सुरक्षित।",
+            "footer.moto": "सत्य • सेवा • विनम्रता",
+            "modal.eyebrow": "प्रवेश सूचना",
+            "modal.h2": "धन्यवाद!",
+            "modal.p": "आपकी प्रवेश सूचना इस डेमो में प्राप्त हो गई है। वास्तविक सूचनाएँ प्राप्त करने के लिए इस फ़ॉर्म को अपने विद्यालय के ईमेल, व्हाट्सएप, फायरबेस या बैकएंड से कनेक्ट करें।",
+            "modal.btn": "बंद करें",
+            "alert.required": "कृपया सभी आवश्यक फ़ील्ड भरें।",
+            "alert.thank": "आपका धन्यवाद, ",
+            "alert.rest": "! आपकी ",
+            "alert.class": " के लिए प्रवेश सूचना जमा हो गई है।"
+        }
+    };
+
+    const englishText = {};
+
+    /* =========================
+       LANGUAGE TOGGLE
+    ========================= */
+
+    function saveEnglishText() {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (!englishText[key]) {
+                if (el.tagName === "OPTION") {
+                    englishText[key] = el.textContent;
+                    return;
+                }
+                if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+                    if (el.getAttribute("placeholder")) {
+                        englishText[key + "_ph"] = el.getAttribute("placeholder");
+                    }
+                    return;
+                }
+                englishText[key] = el.innerHTML;
+            }
+        });
+    }
+
+    function setLanguage(lang) {
+        document.getElementById("langEN").classList.toggle("active", lang === "en");
+        document.getElementById("langHI").classList.toggle("active", lang === "hi");
+        document.documentElement.setAttribute("lang", lang === "hi" ? "hi" : "en");
+
+        if (lang === "en") {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (el.tagName === "OPTION") {
+                    if (englishText[key]) el.textContent = englishText[key];
+                    return;
+                }
+                if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+                    if (englishText[key + "_ph"]) el.setAttribute("placeholder", englishText[key + "_ph"]);
+                    return;
+                }
+                if (englishText[key]) el.innerHTML = englishText[key];
+            });
+        } else {
+            const dict = translations.hi;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (el.tagName === "OPTION") {
+                    if (dict[key]) el.textContent = dict[key];
+                    return;
+                }
+                if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+                    if (dict[key + "_ph"]) el.setAttribute("placeholder", dict[key + "_ph"]);
+                    return;
+                }
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+        }
+
+        localStorage.setItem("zmhs_lang", lang);
+    }
+
+    function initLanguage() {
+        saveEnglishText();
+        document.querySelectorAll("input, textarea").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (key && el.getAttribute("placeholder")) {
+                englishText[key + "_ph"] = el.getAttribute("placeholder");
+            }
+        });
+        const saved = localStorage.getItem("zmhs_lang") || "en";
+        setLanguage(saved);
+    }
+
+    document.addEventListener("DOMContentLoaded", initLanguage);
+
+    document.getElementById("langEN").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("langHI").addEventListener("click", () => setLanguage("hi"));
+
 
     /* =========================
        MOBILE MENU
@@ -2702,20 +3052,24 @@
 
         if (!parentName || !studentName || !className || !phone) {
 
-            alert("Please fill all required fields.");
+            const lang = localStorage.getItem("zmhs_lang") || "en";
+            const dict = translations[lang] || {};
+            alert(dict["alert.required"] || "Please fill all required fields.");
 
             return;
 
         }
 
+        const lang = localStorage.getItem("zmhs_lang") || "en";
+        const dict = translations[lang] || {};
         alert(
-            "Thank you, " +
+            (dict["alert.thank"] || "Thank you, ") +
             parentName +
-            "! Your admission enquiry for " +
+            (dict["alert.rest"] || "! Your admission enquiry for ") +
             studentName +
             " (" +
             className +
-            ") has been submitted."
+            (dict["alert.class"] || ") has been submitted.")
         );
 
         admissionForm.reset();
